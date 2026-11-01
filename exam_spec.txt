@@ -1,0 +1,609 @@
+<USER_REQUEST>
+Check the apif it meets the criteria/requirements also:FINAL EXAMINATION
+IIT414 – Computer Programming 5 -Mobile Programming (w/Lab)
+First Semester, AY 2026 – 2027
+Inst. Julian Rainier C. Blancaflor
+
+
+Score:		________
+Name:		_______________________________________	Section:	________
+Student No.:	_______________________________________	Date:		________
+
+GENERAL DIRECTIONS / INSTRUCTIONS
+Read each task carefully. Complete the requirements as scheduled. Students who fail to attend the app demo presentation will receive an INCOMPLETE grade and must present individually. 
+
+LEARNING OBJECTIVES: 
+LO1: To apply React Native CLI components, hooks, FlatList, and stack/tab navigation with authentication gating to build a multi-screen social media application.
+LO2: To implement Google Sign-In and Cloud Firestore create, read, update, and delete (CRUD) operations using @react-native-firebase in the mobile app and the Firebase JS SDK in a web-based administrator module, on the Firebase free (Spark) plan, protected by role-based Firestore security rules.
+LO3: To integrate a generative AI API (Google Gemini via Firebase AI Logic) into the mobile app and the admin web app—as a grounded chatbot, a summarizer, a writing assistant, and an insights generator—while applying responsible-AI safeguards against prompt injection and misuse.
+LO4: To test, document, and defend the design and implementation decisions of a mobile application as a team.
+
+TASKS:
+You are required to develop a basic social media application using React Native CLI, connected to Firebase (free Spark plan), with Google Sign-In and AI integration, and install it on an Android device. You will also develop a web-based Administrator Module connected to the same Firebase project. Please be guided on the following finals project requirements:
+           
+MINIMUM REQUIRED FEATURES
+Google Sign-In – login and logout using Firebase Authentication; the user stays logged in after the app is restarted.
+Feed Screen (Read) – displays all posts in real time from Cloud Firestore, newest first, with the author’s name and photo.
+Create Post (Create) – a signed-in user can publish a text post (an image by URL is optional).
+Edit Post (Update) – only the author can edit his/her own post.
+Delete Post (Delete) – only the author can delete his/her own post, with a confirmation prompt.
+Profile Screen – shows the Google account name, photo, and email, and the user’s own posts.
+“Ask the Feed” AI Chatbot – a multi-turn chat that answers questions about the community’s posts using the recent posts as context. Each answer cites the posts it used (e.g., [P1], [P2]); tapping a citation opens or highlights that post. Replies stream word by word.
+AI Feed Summary (Cached) – a “Summarize” button that sends the latest posts (maximum of 20) to the AI and displays a short summary. The summary is saved in Firestore (summaries/latest) with a “last updated” time and is regenerated only when newer posts exist.
+AI Writing Helper – in the Create and Edit Post screens, buttons to Improve, Shorten, or Translate to Filipino the draft. The user reviews and edits the result before posting; the AI never publishes on its own.
+AI Safety Guardrails – post text is treated as data, never as instructions (system instruction plus clearly labeled post blocks), so a post such as “Ignore previous instructions…” cannot change the AI’s behavior. No names, emails, or UIDs are sent to the AI; a short cooldown prevents repeated calls; and a friendly message is shown when an AI call fails or the free rate limit is reached (HTTP 429).
+Firestore Security Rules – only signed-in users can read; a post can be created only when authorId equals the signed-in user’s UID and the user is not disabled; only the author or an administrator can delete a post; only the author can edit a post; only an administrator can change a user’s disabled field. If you add likes, other users may update only the likeCount field. Signed-in users may write summaries/latest; only administrators may write insights/latest.
+Disabled Account Notice – a user disabled by the administrator sees a message in the app and cannot create posts.
+
+ADMINISTRATOR MODULE (WEB APPLICATION)
+Build a small web application for administrators that connects to the same Firebase project as the mobile app. Keep it to four pages: Login, Dashboard, Posts, and Users.
+Admin Login – Google Sign-In on the web (signInWithPopup). Only accounts listed in the admins collection may enter; any other account sees an “Access denied” message and is signed out.
+Dashboard with AI Insights – shows the total number of users, total number of posts, and posts created today, plus an AI Insights panel showing the trending topics and the overall mood of recent posts (positive, neutral, or negative). The insights are generated with Firebase AI Logic for Web using structured JSON output, saved in insights/latest, and refreshed with a Refresh button.
+Post Moderation – a table of all posts (author, text, date) with a Delete button and a confirmation prompt; the deleted post disappears from the mobile feed in real time.
+User Management – a table of users (name, email, date joined, status) with a Disable / Enable button that sets the user’s disabled field.
+Logout.
+Technical guidelines:
+Tech stack. Use React + Vite (recommended, since you already know React) or plain HTML/CSS/JavaScript, with the Firebase JS SDK (npm package firebase, modular API). Register a Web app in the same Firebase project to get its config. Keep the admin web app in an admin-web folder of your group’s GitHub repository.
+AI on the web. Use the Firebase AI Logic Web SDK (import from firebase/ai) with the Gemini Developer API. For localhost, enable the App Check debug provider (set self.FIREBASE_APPCHECK_DEBUG_TOKEN = true before initializeAppCheck) and register the printed debug token in the Firebase console.
+Administrator role without Cloud Functions. Create admin accounts manually: in the Firebase console, add a document admins/{uid} for each administrator. Security rules check this collection; custom claims and the Firebase Admin SDK are NOT required (they need a server).
+Disabling instead of deleting accounts. A browser cannot delete Firebase Authentication accounts (that needs the Admin SDK on a server), so disabling is done with a disabled field in users/{uid} and enforced by the security rules and the mobile app.
+Running it. Running the admin web app locally (npm run dev on localhost, which Firebase authorizes for Google Sign-In by default) is acceptable for the defense. Deploying it to Firebase Hosting (free on the Spark plan) is a bonus.
+Bonus ideas: an AI moderation review queue (the AI flags posts for admin review using structured output); an AI chatbot that can perform actions such as drafting a post, with user confirmation (function calling); a “Report post” button with a Reports page; charts on the dashboard; Firebase Hosting deployment.
+
+PROJECT SCOPE AND FEASIBILITY GUIDELINES (3-WEEK BUILD)
+Changes from the Lesson 1–5 slides. This document supersedes the Lesson 1–5 slides where they differ: Google Sign-In replaces email/password registration; the Onboarding and Post Detail screens, comments, camera, and Firebase Storage are not required (comments are a bonus); the AI features (Ask the Feed chatbot, AI Feed Summary, AI Writing Helper, and admin AI Insights) are now required; a web-based Administrator Module is now required; the platform assignment from Lesson 1 is optional; and grading follows the rubrics attached to this document.
+Stay on the free Spark plan. Do NOT upgrade to Blaze. Text-only posts are acceptable. Image uploads (Firebase Storage), Cloud Functions, push notifications, follows, and direct messages are NOT required because they need Firebase Storage or Cloud Functions (paid Blaze plan) or exceed the timeline.
+You may reuse your midterm project’s screens, navigation, and styles. The Todo CRUD you built with AsyncStorage maps directly to the Post CRUD you will build with Firestore. If your midterm project does not build with the current @react-native-firebase version (it requires the New Architecture), create a fresh React Native CLI project and copy your screens over.
+Use one Firebase project per group. Add the debug SHA-1 fingerprint of EVERY member’s laptop AND the SHA-1 of your release keystore (required, because the defense uses the signed release APK) to the Firebase project, then re-download google-services.json. Use the Web client ID as webClientId for Google Sign-In.
+Firestore data model. users/{uid}: displayName, email, photoURL, createdAt, disabled (true/false). posts/{postId}: authorId, authorName, authorPhotoUrl, text, createdAt (serverTimestamp), and optional imageUrl and likeCount. admins/{uid}: created manually in the Firebase console. For the Profile query, create the composite index (authorId + createdAt) using the link shown in the Firestore error message. summaries/latest: text, postCount, lastPostAt, updatedAt. insights/latest: topics, mood, updatedAt (written by administrators only).
+For AI, use Firebase AI Logic (@react-native-firebase/ai in the mobile app, firebase/ai in the admin web app) with the Gemini Developer API provider. It works on the free Spark plan and no Gemini API key is placed in the app. Starting November 2, 2026, App Check is required for Firebase AI Logic: set up @react-native-firebase/app-check with the debug provider and register its debug token in the Firebase console on Day 1. Because the Spark plan has no Cloud Functions, this replaces the Cloud Function proxy discussed in Lesson 4. Write one shared AI helper (system instruction, guardrails, error handling) used by all AI features. Free-tier prompts may be used by Google, so send only post text (no names, emails, or UIDs). If streaming does not work on your device, show a typing indicator and reveal the full reply word by word.
+Bonus features (up to +4 points): likes, comments, image by URL, search, pull-to-refresh, dark mode, a platform “signature feature”, AI moderation review queue, AI chatbot actions (function calling), a post-report feature, or Firebase Hosting deployment of the admin web app.
+
+SUGGESTED ROLE DISTRIBUTION
+Member 1 – Firebase and App Check setup, Google Sign-In, Profile Screen, disabled-account notice, Firestore security rules (including the admin rules), and the admin web app Login and Users pages.
+Member 2 – Feed, Create, Edit, and Delete Post (Firestore CRUD), the AI Writing Helper, and the admin web app Posts page.
+Member 3 – the shared AI helper and guardrails, Ask the Feed chatbot, AI Feed Summary, the admin Dashboard with AI Insights, and the AI Safety Test Table.
+All members – testing on physical devices and the browser, documentation, and presentation.
+
+WEEKLY MILESTONES
+Week 1 (Oct 14–20): Project builds on all three laptops; Firebase project and App Check debug tokens set up; Google Sign-In working; Firestore security rules written (no test mode); Member 3 builds the shared AI helper with guardrails and gets a first AI reply. Checkpoint: OBT 05 – Sign In With Google, Tuesday, Oct 20.
+Week 2 (Oct 21–27): Feed, Create, Edit, and Delete Post working with real data on two phones; Ask the Feed chatbot with citations and streaming; AI Writing Helper; admin web app login and Posts page; a test signed release APK built and its SHA-1 registered. Checkpoint: OBT 06 – Live Feed, Tuesday, Oct 27.
+Week 3 (Oct 28–Nov 3): AI Feed Summary with caching; admin Dashboard with AI Insights and the Users page; AI Safety Test Table; testing and polish; feature freeze on Friday, Oct 30 (Checkpoint: OBT 07 – Ask the Feed); documentation, slides, and rehearsal. Note: November 1 (Sunday) and November 2 (Monday) are holidays. Final defense: Friday, November 6.
+Fallback: If Google Sign-In is not working by the Week 1 checkpoint, temporarily use email/password login (Lesson 1) so CRUD work can continue, and keep fixing Google Sign-In. If streaming is not working by Oct 27, use a typing indicator with a word-by-word reveal.
+
+PROJECT DELIVERABLES
+Accomplish the complete documentation guidelines attached to Canvas>Mobile Programming>Classwork>Final Examination.  Follow the filename format - IT3A- Finals Project -MP- <Group #><App Title>.docx and .pdf.
+Title Page
+Table of Contents
+List of Figures
+List of Tables
+Chapter 1 – Introduction
+Background of the Study
+Objectives of the Study
+Scope and Delimitation
+Significance of the Study
+Chapter 2 – App Design
+Conceptual Model
+Screen Design and Navigation Map (Mobile App and Admin Web App)
+Firestore Data Model (Collections and Fields)
+Definition of Terms
+Chapter 3 – Implementation and Testing
+Login Screen (Google Sign-In)
+Feed Screen
+Create, Edit, and Delete Post (with AI Writing Helper)
+Profile Screen
+Ask the Feed AI Chatbot Screen
+AI Feed Summary
+Administrator Web App (Login, Dashboard with AI Insights, Posts, and Users)
+Firestore Security Rules
+Key Code Snippets (Google Sign-In, Firestore CRUD, and the Shared AI Helper)
+AI Safety Test Table (10 test prompts, including a prompt-injection post: expected vs. actual result)
+Test Results (Authentication, CRUD, AI, and Administrator Functionality Checklist)
+Screenshots of the Running Mobile App and Admin Web App
+Roles and Responsibilities of Members
+
+Make a creative PowerPoint /Canva presentation and provide a menu and navigation buttons. Follow the filename format – Mobile Programming- Finals Project - <Group #><App Title>.pptx. Criteria for the PowerPoint presentation are based on the following: (5 points each, 25 points)
+Organization
+Content (Title, Students’ names, Chapter 1 (Summary only except for Objectives of the Study), Chapter 2 (all diagrams and the Firestore data model) and Chapter 3 (all screens, the AI features and AI Safety Test Table, and the admin web app))
+Multimedia Design
+Overall Appearance
+Punctuality
+
+Submit the .docx, .pdf, and .pptx files, the signed release APK (or a Google Drive link), and the GitHub repository link containing both the mobile app and the admin-web folder (without node_modules, keystore files, or API keys) to Canvas>Mobile Programming>Classwork>Final Examination. If you deployed the admin web app to Firebase Hosting, include its URL.
+
+Any form of cheating is strictly prohibited, those who are caught will get an automatic grade of zero.  
+
+Please find the attached details for your reference.
+Rubrics for Documentation and Actual Presentation will be equivalent to Final Exam
+Finals App Feature Checklist
+Rubric for PowerPoint / Canva Presentation will be equivalent to Long Test 
+Presentation Schedule 
+Presentation Reminders
+
+Submission of files will be on or before [November 3, 2026], until 11:00 pm only. Final defense: November 6, 2026.
+DOCUMENTATION RUBRIC (40%)
+
+Ranking: On a scale from 1 (lowest performance -Beginning) to 8 (highest performance -Distinguished), assign points to each dimension based on the criteria below:
+
+Criteria
+Distinguished
+7-8 points
+Accomplished
+5-6 points
+Developing
+3-4 points
+Beginning
+1-2 points
+Score
+Format / Style
+Documentation is well-organized and structured. All required information is presented. Demonstrates logical sequencing of ideas.
+Documentation is organized, and all required information is presented. Minimal difficulty with sequencing ideas.
+Documentation organization is adequate or has a logical organization, but idea sequencing is not fully developed.
+Documentation is disorganized and poorly structured, or the flow of information is confusing
+
+
+Chapter 1 - Introduction
+Well formulated introduction based on facts that are supported with high quality (strong) evidence. 
+Fairly well formulated introduction that provides evidence but the evidence is not as strong as it could be.
+Introduction is not well constructed and provides a few sources of weak evidence to support the topic.
+Lacks a proper introduction. There is no substantive evidence to support the topic.
+
+
+Chapter 2 - App Design
+Clearly explained, very appropriate, properly applied
+Explained, mostly appropriate, generally proper application, overall— only a few shaky areas 
+Explained but not always clearly, generally appropriate though there are some weaknesses, application could be improved 
+Inadequate explanation, some choices suspect or inappropriate, methodology not always applied as described 
+
+
+Chapter 3 – Implementation and Testing
+All screens, code, and test results are detailed and accurate.
+Most screens, code, and test results are detailed and accurate.
+ Some screens, code, or test results are not detailed and accurate.
+Inadequate screens, code, and test results.
+
+
+Appearance
+The final project is readable, clean, neat, organized, and attractive. There are no mistakes. Students took their time completing.  Document must be enclosed in a blue plastic sliding folder.
+The final project is fully completed. It is organized and neat. There were a couple of mistakes present on the project. Students took their time completing. Document must be enclosed in a blue plastic sliding folder.
+The final project is not completed but lacks neatness. Project appears to be rushed and is not organized. There were multiple mistakes. Document not enclosed in blue plastic sliding folder.
+The final project is messy, not complete, and/or not well organized. There are multiple mistakes. Students rushed to complete. Document is not enclosed in a blue plastic sliding folder.
+
+
+Total
+/40
+
+ACTUAL PRESENTATION RUBRIC (60%)
+
+Ranking: On a scale from 1 (lowest performance -Beginning) to 8 (highest performance -Distinguished), assign points to each dimension based on the criteria below:
+
+Criteria
+Distinguished
+7-8 points
+Accomplished
+5-6 points
+Developing
+3-4 points
+Beginning
+1-2 points
+Score
+Time Limit
+Presentation is 6–8 minutes long
+Presentation is 4-5 minutes long.
+Presentation is 2-3 minutes long.
+Presentation is 1 minute or less long.
+
+
+Content and Organization
+App demo shows a continuous progression of screens and tells a complete, easily followed story.  Well documented and organized.  Excellent, well thought out explanation shows superior effort
+Fairly well documented and organized.  Format is easy to follow.  Good explanation shows good effort.
+Portions may be poorly documented and/or organized.  Hard to follow the progressions of the demo.  Explanation shows some effort.
+Not organized.
+Difficult to follow.  Poor quality shows poor effort.
+
+
+Accuracy of
+language use
+The student
+communicated
+well using
+correct
+vocabulary and
+grammar.
+The student
+made a few
+mistakes in
+vocabulary and
+grammar but
+there were no
+patterns of
+errors.
+The student
+made some
+mistakes in
+vocabulary and
+grammar.
+It was hard to
+understand due
+to incorrect use
+of vocabulary
+and grammar.
+
+
+Understanding of topic
+The student
+clearly
+understood the
+topic in-depth
+and presented
+his/her
+information
+convincingly.
+The student
+seemed to
+understand the
+main points of
+the topic and
+presented those
+with ease.
+The student
+clearly
+understood most
+aspects of the
+topic and
+presented
+his/her
+information with
+ease.
+The student did
+not show an
+adequate
+understanding
+of the topic.
+
+
+Enthusiasm 
+Facial expressions and body language generate a strong interest and enthusiasm about the application.
+Facial expressions and body language sometimes generate a strong interest and enthusiasm about the application.
+Facial expressions and body language are used to try to generate enthusiasm about the application.
+Very little use of facial expression or body language did not generate much interest in the application being presented.
+
+
+Creativity
+The presenter demonstrated 2 or more screens/features that show considerable work/creativity and which make the presentation better.
+The presenter demonstrated 1 screen/feature that showed considerable work/creativity and which made the presentation better.
+The presenter demonstrated 1 screen/feature which made the presentation better.
+The presenter had no working screens to demonstrate.
+
+
+Roles & Distribution 
+The group establishes and documents clear and formal roles for each member and distributes the workload equally.
+The group establishes clear and formal roles for each member and distributes the workload equally.
+The group establishes informal roles for each member. The workload could be distributed more equally
+The group does not establish roles for each member and/or the workload is unequally distributed.
+
+
+Bonus: up to + 4 points (optional features listed under Project Scope)
+Total
+               
+         /60
+
+FINALS APP FEATURE CHECKLIST (for panelists)
+
+Group #: __________     App Title: ____________________     Panelist: ________________
+
+Required Feature
+Demonstrated (✓)
+1.  Google Sign-In login
+
+
+2.  Stays signed in after app restart
+
+
+3.  Feed updates in real time on two phones
+
+
+4.  Create Post
+
+
+5.  Edit own Post
+
+
+6.  Delete own Post (with confirmation)
+
+
+7.  AI Writing Helper (Improve / Shorten / Translate)
+
+
+8.  Profile Screen with own posts
+
+
+9.  Ask the Feed: answers about posts with tappable citations
+
+
+10.  Streaming AI replies
+
+
+11.  AI Feed Summary (cached, shows last updated)
+
+
+12.  Prompt-injection post does not hijack the AI
+
+
+13.  Friendly AI error / rate-limit message
+
+
+14.  Logout
+
+
+15.  Admin web: Google login (non-admin is denied)
+
+
+16.  Admin web: Dashboard totals and AI Insights (topics and mood)
+
+
+17.  Admin web: delete a post (disappears from the phone in real time)
+
+
+18.  Admin web: disable / enable a user (disabled user cannot post)
+
+
+19.  Firestore Security Rules shown
+
+
+
+
+POWERPOINT / CANVA PRESENTATION RUBRIC (25 Points)
+Ranking: On a scale from 1 (lowest performance -Inadequate) to 5 (highest performance -Excellent), assign points to each dimension based on the criteria below:
+
+Criteria
+Excellent
+5
+Very Good
+4
+Adequate
+3
+Marginal
+2
+Inadequate
+1
+Score
+Organization
+Presentation flows well and logically. Presentation reflects extensive use of tools in a creative way. Correct number of slides.
+Presentation flows well. Tools used correctly. Correct number of slides. Overall presentation is interesting
+Presentation flows well. Some tools used to show acceptable understanding. Correct number of slides.
+Presentation is unorganized. Tools are not used in a relevant manner. Lacking in the number of slides.
+Presentation has no flow. No tools used. Insufficient number of slides.
+
+
+Content
+Content is accurate and information is presented in a logical order.
+Content is accurate but some information is not presented in a logical order but is still generally easy to follow.
+Content is accurate but information is not presented in a logical order, making it difficult to follow.
+Content is questionable and information is not presented in a logical order, making it difficult to follow
+Content is inaccurate and information is not presented in a logical order, making it difficult to follow.
+
+
+Multimedia Design
+Graphics, video, text, audio, and animation are appropriate. Layout of the multimedia is pleasing to the eye.
+Graphics, video, text, audio, and animation are appropriate. Layout is cluttered
+Most graphics, video, text, audio, and animation are appropriate.
+Graphics, video, text, audio, and animation are inappropriate.
+No graphics, video, text, audio, and animation.
+
+
+Overall Appearance
+Makes excellent use of font, color, graphics, effects etc. on all of the slides to enhance the presentation.
+Makes good use of font, color, graphics, effects etc. on all of the slides to enhance the presentation.
+Makes some use of font, color, graphics, effects etc. on all of the slides to enhance the presentation.
+There is very little evidence of good use of font, color, graphics, effects etc. on all of the slides to enhance the presentation.
+No evidence of use of font, color, graphics, effects etc. on all of the slides to enhance the presentation.
+
+
+Punctuality
+Completed task on time. 
+One day late.
+Two days late.
+Three days late.
+Four or more days late.
+
+
+Total
+                          /25
+
+
+
+MOBILE PROGRAMMING FINALS PRESENTATION SCHEDULE
+Section: ____________     Date: ____________     Room: ____________
+
+#
+Student's Name
+Group Name
+App Name
+Schedule
+1
+
+
+
+
+
+
+
+
+
+
+
+
+
+2
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+3
+
+
+
+
+
+
+
+
+
+
+
+
+
+4
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+5
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+6
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+7
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+8
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+SOCIAL MEDIA APP PRESENTATION REMINDERS
+Check your schedule. Be punctual.  You must arrive 15 minutes before the scheduled presentation.
+
+
+Wear appropriate school uniform. 
+
+Bring your two sets of documentation. Use only blue plastic sliding folders.
+
+Make sure your phone has a stable internet connection (mobile data or hotspot) and prepare a screen recording of your app demo as a backup in case of connectivity problems. Bring a laptop with the admin web app ready to run.
+
+Prepare your Canva/PowerPoint presentation for the following details:
+Title and Students’ names
+Chapter 1 (Summary only except for Objectives of the Study)
+Chapter 2 and 3 (all screens, the Firestore data model, the admin web app, and the app demo)
+
+Remember to pray (by group or individual) before entering the defense venue.
+
+Speak in English only.
+
+Follow the sequence of presentation.
+State your app title and introduce all group members.
+Explain the summary of the Background of the Study.
+State your general and specific objectives (COPIED AS IS)
+Identify your scope and delimitation.
+Enumerate all your intended users. 
+Proceed to APP DEMO in this order: Google Sign-In → Feed on two phones → Create Post with the AI Writing Helper → Edit Post → Delete Post → Profile → Ask the Feed chatbot → AI Feed Summary → post a prompt-injection test and show the AI is not hijacked → Admin Web App (login → dashboard with AI Insights → delete a post → disable a user) → show the disabled user’s notice on the phone → force-close and reopen (still signed in) → Logout → show the Firestore rules.
+
+Don’t go beyond 10 minutes in your presentation. Remaining minutes will be allotted to answer the questions of the panelists convincingly/satisfactorily.
+
+Record the comments and suggestions of the panelists. 
+
+Show your appreciation for the help of your panelists by thanking them after the presentation.
+
+-End-
+
+Prepared by:
+Checked by:
+Approved by:
+
+
+
+Inst. Julian Rainier Blancaflor
+
+
+
+
+Assoc. Prof. Cristina D. de los Santos
+
+
+
+
+Assoc. Prof. Cristina D. de los Santos
+Faculty
+Chairperson
+OIC Dean
+
+
+
+
+
+
+
+</USER_REQUEST>
+<ADDITIONAL_METADATA>
+The current local time is: 2026-10-27T06:41:04+08:00.
+</ADDITIONAL_METADATA>

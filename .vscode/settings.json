@@ -1,0 +1,42 @@
+{
+  "gradle.nestedProjects": [
+    "android"
+  ],
+  "java.import.gradle.java.home": "C:\\Program Files\\Microsoft\\jdk-17.0.21.21-hotspot",
+  "java.import.gradle.wrapper.enabled": true,
+  "java.configuration.runtimes": [
+    {
+      "name": "JavaSE-17",
+      "path": "C:\\Program Files\\Microsoft\\jdk-17.0.21.21-hotspot",
+      "default": true
+    }
+  ],
+  "java.import.exclusions": [
+    "**/node_modules/**",
+    "**/.git/**",
+    "**/.gradle/**",
+    "**/.gradle-user/**",
+    "**/admin-web/**",
+    "**/functions/**",
+    "**/ios/**",
+    "**/build/**"
+  ],
+  "files.watcherExclude": {
+    "**/.git/objects/**": true,
+    "**/.git/subtree-cache/**": true,
+    "**/node_modules/**": true,
+    "**/.gradle/**": true,
+    "**/.gradle-user/**": true,
+    "**/android/build/**": true,
+    "**/android/app/build/**": true,
+    "**/android/app/.cxx/**": true
+  },
+  "search.exclude": {
+    "**/node_modules": true,
+    "**/.gradle": true,
+    "**/.gradle-user": true,
+    "**/android/build": true,
+    "**/android/app/build": true,
+    "**/android/app/.cxx": true
+  }
+}
