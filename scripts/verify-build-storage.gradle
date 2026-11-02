@@ -1,0 +1,8 @@
+gradle.settingsEvaluated { settings ->
+    if (settings.rootDir.name == 'android') {
+        println "STRING_GRADLE_HOME=" + gradle.gradleUserHomeDir
+        println "STRING_JAVA_TEMP=" + System.getProperty("java.io.tmpdir")
+        assert gradle.gradleUserHomeDir.canonicalFile == new File(settings.rootDir, "../.gradle-user").canonicalFile
+        assert new File(System.getProperty("java.io.tmpdir")).canonicalFile == new File(settings.rootDir, "../.temp").canonicalFile
+    }
+}

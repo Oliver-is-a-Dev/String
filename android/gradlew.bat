@@ -30,6 +30,7 @@
 
 @rem Set local scope for the variables with windows NT shell
 if "%OS%"=="Windows_NT" setlocal
+call "%~dp0..\scripts\windows-build-env.cmd"
 
 @rem Ensure JAVA_HOME points to JDK 17 or 21 (compatible with Gradle 9 and Android/Kotlin toolchain)
 if not defined JAVA_HOME goto autoDetectJava
