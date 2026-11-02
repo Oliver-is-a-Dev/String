@@ -21,7 +21,7 @@
 
 1. Composite indexes are ready. Their definitions are versioned in `firestore.indexes.json`.
 2. Alternatively authenticate Firebase CLI using your account, then deploy the repository rules and indexes with `firebase deploy --project string-fapp --only firestore:rules,firestore:indexes`. These rules include public-only guest reads.
-3. Rebuild the Android app and test email registration, Google sign-in, and guest public browsing. End-to-end live authentication and browsing are not verified yet. Android Google-services processing and the full debug APK build passed. The APK installed and its activity launched on Pixel_7; runtime verification was interrupted by a Pixel Launcher not-responding dialog.
+3. Rebuild the Android app and test email registration, Google sign-in, and guest public browsing. Android Google-services processing and the full debug APK build passed. The APK installed and rendered on Pixel_7. Guest browsing successfully loaded the live empty Firestore feed (No public posts yet), and Create post displayed the sign-in/create-account gate. Email registration and interactive Google sign-in remain unverified. An initial Pixel Launcher not-responding dialog was recovered by closing the launcher.
 4. Cloud Storage explicitly requires a Blaze billing account in this project. Cloud Functions deployment also requires billing. No billing change was made. The Gemini callable function is not deployed; do not put a Gemini key in the mobile source.
 5. For a production release, register the release signing certificate fingerprints as well. The debug SHA-1 only covers builds signed by the current debug keystore.
 
