@@ -118,6 +118,8 @@ export function GuestScreen() {
       />
       <FlatList
         data={filtered}
+        refreshing={loading}
+        onRefresh={() => setRetry(x => x + 1)}
         ListFooterComponent={
           !DEMO_MODE && posts.length === pageSize ? (
             <Pressable

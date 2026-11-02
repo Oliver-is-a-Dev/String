@@ -20,7 +20,7 @@ import type { User } from '../data/types';
 
 // Set webClientId from the Firebase console (OAuth client, type "Web").
 GoogleSignin.configure({
-  webClientId: '101207265074-c2pq2dq37vit8iacd0ja40irhgkth039.apps.googleusercontent.com',
+  webClientId: '544097092599-ttp29kd4or69gged82ph68lmapie3b2t.apps.googleusercontent.com',
 });
 
 export class AuthError extends Error {
