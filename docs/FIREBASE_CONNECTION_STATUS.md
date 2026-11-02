@@ -13,13 +13,16 @@
 - Firestore Standard `(default)` database was created in `asia-southeast1` (Singapore).
 - Repository Firestore rules were published in the console; the success notification and persisted rules were verified.
 - Guest browsing now supports pull-to-refresh to retry loading public posts.
+- All three composite indexes (posts, likes, chats) were created and verified Enabled.
+- Live REST verification passed: unauthenticated public-post query succeeds (empty database), while unauthenticated users collection reads return HTTP 403.
+- TypeScript, changed-file lint and all 16 Jest tests pass.
 
 ## Still required
 
-1. Complete the three composite indexes from `firestore.indexes.json`; their creation is not yet verified. In Firebase Console > Firestore > Indexes, create posts (authorId ascending, createdAt descending; Collection), likes (uid ascending, createdAt descending; Collection group), and chats (participants Array contains, lastMessageAt descending; Collection).
+1. Composite indexes are ready. Their definitions are versioned in `firestore.indexes.json`.
 2. Alternatively authenticate Firebase CLI using your account, then deploy the repository rules and indexes with `firebase deploy --project string-fapp --only firestore:rules,firestore:indexes`. These rules include public-only guest reads.
-3. Rebuild the Android app and test email registration, Google sign-in, and guest public browsing. End-to-end live authentication and browsing are not verified yet. Android Google-services processing has passed.
-4. Cloud Storage and Cloud Functions may require a billing upgrade. No billing change was made. The Gemini callable function is not deployed; do not put a Gemini key in the mobile source.
+3. Rebuild the Android app and test email registration, Google sign-in, and guest public browsing. End-to-end live authentication and browsing are not verified yet. Android Google-services processing and the full debug APK build passed. The APK installed and its activity launched on Pixel_7; runtime verification was interrupted by a Pixel Launcher not-responding dialog.
+4. Cloud Storage explicitly requires a Blaze billing account in this project. Cloud Functions deployment also requires billing. No billing change was made. The Gemini callable function is not deployed; do not put a Gemini key in the mobile source.
 5. For a production release, register the release signing certificate fingerprints as well. The debug SHA-1 only covers builds signed by the current debug keystore.
 
 The iOS Firebase configuration remains a placeholder. This setup connected Android only. Firebase client configuration identifies the project; database rules provide access control. Never commit service-account files or Gemini secrets.
