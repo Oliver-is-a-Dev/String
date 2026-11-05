@@ -18,3 +18,15 @@ test('rejects invalid roles, oversized conversations, and non-finite token limit
     assert.throws(() => validateAIRequest(input), { code: 'invalid-argument' });
   }
 });
+
+test('callable refuses anonymous users and validates before making backend calls', async () => {
+  const { aiComplete } = require('../lib/index');
+  await assert.rejects(
+    aiComplete.run({ data: { messages: [{ role: 'user', content: 'Hi' }] } }),
+    { code: 'unauthenticated' },
+  );
+  await assert.rejects(
+    aiComplete.run({ auth: { uid: 'user-1' }, data: { messages: [] } }),
+    { code: 'invalid-argument' },
+  );
+});

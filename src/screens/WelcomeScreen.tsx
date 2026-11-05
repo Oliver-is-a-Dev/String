@@ -30,7 +30,7 @@ const PAGES: { title: string; body: string }[] = [
   },
   {
     title: 'Share the whole album, not just one good shot.',
-    body: 'Add a photo to any post, tag friends, and choose who sees each post.',
+    body: 'Share a photo and choose Public for everyone or Members for all signed-in users.',
   },
   {
     title: 'Catch up in thirty seconds.',

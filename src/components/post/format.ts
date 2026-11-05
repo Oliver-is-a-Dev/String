@@ -18,14 +18,14 @@ export function metaLine(time: string, place?: string): string {
 export const AUDIENCE_ICON: Record<Audience, PhosphorName> = {
   friends: 'users',
   public: 'globe-hemisphere-west',
-  close: 'star',
+  close: 'users',
 };
 
 /** Spoken audience, for the meta line's label. */
 export const AUDIENCE_LABEL: Record<Audience, string> = {
-  friends: 'Friends',
+  friends: 'Members',
   public: 'Public',
-  close: 'Close friends',
+  close: 'Members',
 };
 
 /** Two taps on a photo within this window count as a double-tap. */

@@ -379,9 +379,6 @@ export function createFirebaseBackend(meId: string): Backend {
           const snap = await tx.get(me);
           if (snap.exists()) {
             legacyPrefs = snap.data()?.prefs;
-            if (seed.email && !snap.data()?.email) {
-              tx.update(me, { email: seed.email });
-            }
             return;
           }
           created = true;
@@ -389,9 +386,6 @@ export function createFirebaseBackend(meId: string): Backend {
             name:
               Array.from(seed.name.trim()).slice(0, 50).join('') ||
               'String user',
-            displayName: seed.name || 'String user',
-            email: seed.email ?? '',
-            photoURL: seed.photoUrl ?? '',
             handle: handleFromEmail(seed.email, meId),
             bio: '',
             location: '',
@@ -400,7 +394,6 @@ export function createFirebaseBackend(meId: string): Backend {
             followersCount: 0,
             followingCount: 0,
             postsCount: 0,
-            disabled: false,
             createdAt: serverTimestamp(),
             updatedAt: serverTimestamp(),
           });

@@ -50,9 +50,8 @@ const PLACE = 'Rotterdam';
 type Tone = 'Improve' | 'Shorten' | 'Translate';
 
 const AUDIENCES: { key: Audience; label: string; icon: IconName }[] = [
-  { key: 'friends', label: 'Friends', icon: 'users' },
+  { key: 'friends', label: 'Members', icon: 'users' },
   { key: 'public', label: 'Public', icon: 'globe-hemisphere-west' },
-  { key: 'close', label: 'Close friends', icon: 'star' },
 ];
 
 const TONES: { tone: Tone; label: string; icon: IconName }[] = [
@@ -353,13 +352,19 @@ export function NewPostScreen({
               variant="audience"
               icon={audience.icon}
               label={audience.label}
-              accessibilityLabel={`Audience: ${audience.label}. Tap to change`}
+              accessibilityLabel={`Audience: ${audience.label}. ${audience.key === 'public' ? 'Anyone, including guests' : 'All signed-in users'}. Tap to change`}
               onPress={() => setAud(a => (a + 1) % AUDIENCES.length)}
               disabled={posting}
               style={styles.audience}
             />
           </View>
         </View>
+
+        <Text style={styles.audienceHelp}>
+          {audience.key === 'public'
+            ? 'Public posts are visible to everyone, including guests.'
+            : 'Members posts are visible to all signed-in users.'}
+        </Text>
 
         <TextInput
           value={text}
@@ -587,6 +592,7 @@ const styles = StyleSheet.create({
   author: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   name: { fontFamily: fonts.semibold, fontSize: 15, color: colors.ink },
   audience: { marginTop: 3 },
+  audienceHelp: { color: colors.sub, fontFamily: fonts.regular, fontSize: 13, marginBottom: 12 },
   input: {
     marginTop: 14,
     padding: 0,
